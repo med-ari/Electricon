@@ -1,0 +1,1161 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Ejercicios de Física: Electricidad</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, #graph-container img, .option-graph-canvas-container svg, .option-graph-canvas-container img {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        
+        #hints-container { margin-top: 1.5em; border-top: 1px dashed var(--border-color); padding-top: 1.5em; display: flex; flex-direction: column; gap: 0.5em; }
+        .hint-button { width: 100%; padding: 10px; background-color: var(--primary-light); border: 1px solid var(--primary-color); color: var(--primary-dark); border-radius: 8px; cursor: pointer; transition: background-color 0.2s; font-weight: 500; }
+        .hint-button:hover { background-color: #dbeafe; }
+        .hint-button:disabled { background-color: #e5e7eb; border-color: var(--border-color); color: var(--secondary-color); cursor: not-allowed; }
+        .hint-content { padding: 12px; background-color: #f3f4f6; border-radius: 8px; font-size: 0.95em; color: var(--text-color); animation: fadeIn 0.3s; }
+
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Guía de Ejercicios de Física: Electricidad</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="hints-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+
+    function renderDiagram(diagram) {
+        if (!diagram) return '';
+        if (diagram.type === 'raster') {
+            return `<img src="${diagram.src}" alt="Diagrama" style="max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" />`;
+        }
+        return '';
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1758417826998-0": {
+    "title": "Nivel Básico",
+    "key_concepts_html": "<p>En este nivel fundamental, se establecen las bases de la electricidad. Es crucial comprender los conceptos esenciales para abordar problemas más complejos en el futuro.</p><ul><li><strong>Corriente Eléctrica (\\(I\\)):</strong> Se define como el flujo de carga eléctrica por unidad de tiempo. Su unidad en el Sistema Internacional es el Ampere (\\(\\text{A}\\)), donde \\(1\\,\\text{A} = 1\\,\\text{C/s}\\). La fórmula fundamental es \\(I = \\frac{\\Delta Q}{\\Delta t}\\), donde \\(\\Delta Q\\) es la carga que pasa y \\(\\Delta t\\) es el tiempo.</li><li><strong>Ley de Ohm:</strong> Esta ley establece la relación entre el voltaje (\\(V\\)), la corriente (\\(I\\)) y la resistencia (\\(R\\)) en un conductor óhmico. Se expresa como \\(V = I \\cdot R\\). Aquí, \\(V\\) se mide en Volts (\\(\\text{V}\\)), \\(I\\) en Amperes (\\(\\text{A}\\)) y \\(R\\) en Ohms (\\(\\Omega\\)). Es fundamental entender que la resistencia es la oposición al flujo de corriente.</li><li><strong>Seguridad Eléctrica:</strong> Comprende los principios para protegerse de los peligros asociados con la electricidad, como las descargas atmosféricas (rayos). Conceptos como la <strong>Jaula de Faraday</strong> son importantes para entender cómo ciertos entornos pueden ofrecer protección, desviando la corriente eléctrica por su exterior.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1758417826998-1": {
+    "title": "Nivel Intermedio",
+    "key_concepts_html": "<p>En este nivel, los problemas profundizan en la aplicación de la Ley de Ohm a configuraciones de circuitos más elaboradas y en la interpretación de gráficos eléctricos. Se requiere un entendimiento más allá de las definiciones básicas.</p><ul><li><strong>Circuitos en Serie:</strong> En una conexión en serie, los componentes están conectados uno tras otro. La <strong>corriente (\\(I\\)) es la misma</strong> a través de todos los componentes. La <strong>resistencia total o equivalente (\\(R_{eq}\\))</strong> es la suma simple de las resistencias individuales: \\(R_{eq} = R_1 + R_2 + \\dots\\). El voltaje de la fuente se reparte entre los componentes.</li><li><strong>Circuitos en Paralelo:</strong> En una conexión en paralelo, los componentes están conectados a los mismos dos puntos. La <strong>diferencia de potencial (voltaje, \\(V\\)) es la misma</strong> a través de todos los componentes. La <strong>corriente total se divide</strong> entre las ramas. La resistencia total se calcula como el inverso de la suma de los inversos de las resistencias individuales: \\(\\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots\\). Para dos resistencias, una forma simplificada es \\(R_{eq} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}\\).</li><li><strong>Gráficos \\(V\\) vs \\(I\\):</strong> Un gráfico de voltaje (\\(V\\)) en función de la corriente (\\(I\\)) es una herramienta visual para entender la resistencia. Para un dispositivo óhmico, la relación es lineal, y la pendiente de la línea representa la resistencia (\\(R = V/I\\)). Si el gráfico es una curva, la resistencia no es constante y su valor en cada punto se puede determinar como la pendiente de la línea desde el origen hasta ese punto.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1758417826998-2": {
+    "title": "Nivel Avanzado",
+    "key_concepts_html": "<p>Este nivel introduce conceptos de potencia y energía eléctrica, fundamentales para entender el consumo y la eficiencia de los aparatos. Los problemas requieren la aplicación de múltiples fórmulas y conversiones de unidades.</p><ul><li><strong>Potencia Eléctrica (\\(P\\)):</strong> Representa la rapidez con la que se consume o disipa energía eléctrica. Se mide en Watts (\\(\\text{W}\\)). Las fórmulas clave son:<ul><li>\\(P = V \\cdot I\\) (Potencia = Voltaje \\(\\times\\) Corriente)</li><li>\\(P = I^2 \\cdot R\\) (Potencia = Corriente\\(_2\\) \\(\\times\\) Resistencia)</li><li>\\(P = V^2 / R\\) (Potencia = Voltaje\\(_2\\) \\(/ \\) Resistencia)</li></ul></li><li><strong>Energía Eléctrica (\\(E\\)):</strong> Es la potencia consumida o entregada durante un período de tiempo. Se mide en Joules (\\(\\text{J}\\)) en el SI, pero comúnmente se usa el kilowatt-hora (\\(\\text{kWh}\\)) para el consumo doméstico. La relación es \\(E = P \\cdot t\\). Para convertir \\(\\text{kWh}\\) a \\(\\text{J}\\): \\(1\\,\\text{kWh} = 1000\\,\\text{W} \\cdot 3600\\,\\text{s} = 3.6 \\times 10^6\\,\\text{J}\\).</li><li><strong>Eficiencia Energética (\\(\\eta\\)):</strong> Es una medida de cuán efectivamente un dispositivo convierte la energía de entrada en energía útil. Se define como la razón entre la energía útil producida y la energía total consumida (o sus potencias respectivas) en el mismo periodo: \\(\\eta = \\frac{E_{útil}}{E_{consumida}} = \\frac{P_{útil}}{P_{consumida}}\\) . Se expresa como un porcentaje o un valor entre 0 y 1.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1758417826998-3": {
+    "title": "Nivel Experto",
+    "key_concepts_html": "<p>Este nivel desafía con problemas de análisis de circuitos más complejos, incluyendo configuraciones mixtas de resistencias. Requiere una aplicación sistemática de las leyes de circuitos y la capacidad de descomponer el circuito en partes más simples.</p><ul><li><strong>Circuitos Mixtos:</strong> Son circuitos que combinan resistencias conectadas tanto en serie como en paralelo. Para resolverlos, se deben simplificar progresivamente, calculando resistencias equivalentes de las secciones en paralelo y luego en serie, hasta reducir el circuito a una única resistencia equivalente.</li><li><strong>Leyes de Kirchhoff:</strong> Aunque no se mencionan explícitamente en el problema, los principios subyacentes son cruciales:<ul><li><strong>Ley de Corrientes de Kirchhoff (LCK):</strong> La suma de las corrientes que entran a un nodo (unión) es igual a la suma de las corrientes que salen de él (\\(\\sum I_{entrada} = \\sum I_{salida}\\)).</li><li><strong>Ley de Voltajes de Kirchhoff (LVK):</strong> La suma algebraica de las diferencias de potencial (voltajes) alrededor de cualquier lazo o malla cerrada en un circuito es igual a cero (\\(\\sum V = 0\\)).</li></ul></li><li><strong>Divisor de Voltaje:</strong> En un circuito en serie, el voltaje total de la fuente se divide entre las resistencias en proporción directa a sus valores. El voltaje a través de una resistencia específica \\(R_x\\) en una serie es \\(V_x = V_{total} \\cdot \\frac{R_x}{R_{total\\_serie}}\\) .</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "text": "La intensidad de corriente eléctrica se define como:",
+    "options": [
+      {
+        "text": "El flujo de cargas eléctricas que transportan energía."
+      },
+      {
+        "text": "La cantidad de energía que transportan las cargas eléctricas por unidad de tiempo."
+      },
+      {
+        "text": "La energía transportada por cargas eléctricas de un punto a otro."
+      },
+      {
+        "text": "El movimiento de cargas eléctricas de un lugar a otro."
+      },
+      {
+        "text": "La cantidad de carga eléctrica que pasa a través de una sección transversal por unidad de tiempo."
+      }
+    ],
+    "correct": 4,
+    "explanation": "La intensidad de corriente eléctrica se define formalmente como la cantidad de carga eléctrica que pasa por una sección transversal de un conductor por unidad de tiempo. Matemáticamente, se expresa como \\(I = \\frac{\\Delta Q}{\\Delta t}\\), donde \\(I\\) es la corriente, \\(\\Delta Q\\) es la carga y \\(\\Delta t\\) es el tiempo.",
+    "hints": [
+      "¿Qué mide la intensidad de corriente eléctrica en relación con el movimiento de cargas, y cómo se cuantifica este flujo?",
+      "Piensa en cómo se cuantifica el flujo: se refiere a una cantidad que pasa por un punto en un intervalo de tiempo específico.",
+      "La fórmula de la corriente es \\(I = \\frac{\\text{Carga}}{\\text{Tiempo}}\\\\,\\). Considera qué magnitudes están directamente involucradas en esta definición."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "7 del PDF",
+    "internalId": "q-1758417826998-0.1962176342534251",
+    "id": "q-ai-cat-1758417826998-0-0"
+  },
+  {
+    "text": "¿Cuál de las siguientes alternativas hace referencia directa a la Ley de Ohm?",
+    "options": [
+      {
+        "text": "La diferencia de potencial necesaria para producir una intensidad de corriente eléctrica en un circuito eléctrico."
+      },
+      {
+        "text": "Los efectos que produce, en un circuito eléctrico, una combinación de resistencias en serie y en paralelo."
+      },
+      {
+        "text": "La relación que permite calcular la resistencia equivalente en un circuito eléctrico."
+      },
+      {
+        "text": "La relación entre la diferencia de potencial, entre los extremos de una resistencia eléctrica, y la intensidad de corriente eléctrica que circula por ella."
+      },
+      {
+        "text": "La transformación de energía que se produce en una resistencia eléctrica de un circuito eléctrico."
+      }
+    ],
+    "correct": 3,
+    "explanation": "La Ley de Ohm establece una relación fundamental entre la diferencia de potencial (\\(V\\)), la intensidad de corriente eléctrica (\\(I\\)) y la resistencia eléctrica (\\(R\\)) en un conductor óhmico. Su forma más conocida es \\(V = I \\cdot R\\), lo que implica que el cociente entre el voltaje y la corriente es la resistencia.",
+    "hints": [
+      "¿Qué tres magnitudes eléctricas fundamentales relaciona la Ley de Ohm?",
+      "La ley describe cómo se interconectan el 'impulso' eléctrico (voltaje), el 'flujo' eléctrico (corriente) y la 'oposición' al flujo (resistencia).",
+      "La relación matemática es \\(V = I \\cdot R\\). Considera qué términos se están relacionando directamente en esta ecuación."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "12 del PDF",
+    "internalId": "q-1758417826998-0.6115614716488229",
+    "id": "q-ai-cat-1758417826998-0-1"
+  },
+  {
+    "text": "Suponga que usted se encuentra en una zona rural durante una tormenta eléctrica. ¿En qué lugar se ubicaría para disminuir la posibilidad de ser alcanzado por un rayo?",
+    "options": [
+      {
+        "text": "Debajo de un árbol."
+      },
+      {
+        "text": "Junto a una torre de alta tensión."
+      },
+      {
+        "text": "En la cima de un cerro."
+      },
+      {
+        "text": "En un valle a campo abierto."
+      },
+      {
+        "text": "En el interior de un auto seco."
+      }
+    ],
+    "correct": 4,
+    "explanation": "La mejor protección contra un rayo durante una tormenta eléctrica es el interior de un vehículo cerrado (como un auto) o un edificio, debido al efecto de Jaula de Faraday. Una Jaula de Faraday desvía la descarga eléctrica por su superficie externa, protegiendo lo que está dentro y manteniendo el campo eléctrico interno nulo.",
+    "hints": [
+      "¿Qué tipo de objetos tienden a atraer los rayos y qué principio físico de protección se aplica en estructuras conductoras cerradas?",
+      "Considera el concepto de 'Jaula de Faraday'. ¿Qué tipo de ambiente lo reproduce y cómo funciona?",
+      "Los rayos buscan el camino de menor resistencia a tierra, a menudo a través de los puntos más altos. ¿Qué opción evita esto y ofrece una cavidad conductora que redirige la corriente?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "5 del PDF",
+    "internalId": "q-1758417826998-0.3573598771073293",
+    "id": "q-ai-cat-1758417826998-0-2"
+  },
+  {
+    "text": "En un dispositivo eléctrico que cumple con la Ley de Ohm:\n<ol type=\"I\">\n    <li> I) Para un voltaje fijo, mientras mayor sea su resistencia, mayor será la intensidad de la corriente eléctrica que circula por él.</li>\n    <li> II) Para mantener una intensidad de corriente eléctrica fija hay que mantener fijo el voltaje.</li>\n    <li> III) El cociente entre el voltaje y la intensidad de corriente eléctrica viene determinado por las características de su conductor.</li>\n</ol>\nEs (son) correcta(s):",
+    "options": [
+      {
+        "text": "Solo I"
+      },
+      {
+        "text": "Solo I y II"
+      },
+      {
+        "text": "Solo I y III"
+      },
+      {
+        "text": "Solo II y III"
+      },
+      {
+        "text": "I, II y III"
+      }
+    ],
+    "correct": 3,
+    "explanation": "Analizando la Ley de Ohm (\\(V = I \\cdot R\\)): La afirmación I es incorrecta porque si el voltaje (\\(V\\)) es fijo, al aumentar la resistencia (\\(R\\)), la corriente (\\(I = V/R\\)) disminuye. La afirmación II es correcta, ya que si \\(I\\) y \\(R\\) (propiedad del conductor) son fijos, entonces \\(V = I \\cdot R\\) debe ser fijo. La afirmación III también es correcta, ya que el cociente \\(V/I\\) es igual a la resistencia \\(R\\), la cual está determinada por las características intrínsecas del conductor (material, longitud, sección transversal).",
+    "hints": [
+      "¿Cómo se relacionan \\(V\\), \\(I\\) y \\(R\\) según la Ley de Ohm en sus formas \\(V=IR\\) e \\(I=V/R\\)?",
+      "Para la afirmación I, considera \\(I=V/R\\). Para la II, piensa en \\(V=IR\\). Para la III, analiza el significado físico del cociente \\(V/I\\).",
+      "Recuerda que la resistencia (\\(R\\)) es una propiedad inherente y constante de un conductor óhmico. Evalúa cada enunciado a la luz de esta constancia y las proporciones establecidas por la Ley de Ohm."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "13 del PDF",
+    "internalId": "q-1758417826998-0.32736324784925774",
+    "id": "q-ai-cat-1758417826998-0-3"
+  },
+  {
+    "text": "El circuito representado en la figura consta de dos resistencias, \\(R_1\\) y \\(R_2\\), conectadas en paralelo a una diferencia de potencial V constante. Si se cumple que \\(R_1 > R_2\\), entonces es correcto afirmar que:",
+    "options": [
+      {
+        "text": "\\(I_1 > I_2\\)"
+      },
+      {
+        "text": "\\(I_1 = I_2\\)"
+      },
+      {
+        "text": "\\(I_1 < I_2\\)"
+      },
+      {
+        "text": "\\(I_1/I_2 = R_1/R_2\\)"
+      },
+      {
+        "text": "No se puede establecer una relación entre las corrientes."
+      }
+    ],
+    "correct": 2,
+    "explanation": "En un circuito en paralelo, la diferencia de potencial (\\(V\\)) es la misma a través de ambas resistencias. Aplicando la Ley de Ohm (\\(I = V/R\\)) a cada resistencia por separado, obtenemos \\(I_1 = V/R_1\\) e \\(I_2 = V/R_2\\). Dado que \\(V\\) es constante y \\(R_1 > R_2\\), para que el cociente \\(V/R\\) sea mayor, el denominador \\(R\\) debe ser menor. Por lo tanto, si \\(R_1\\) es mayor, \\(I_1\\) debe ser menor que \\(I_2\\).",
+    "hints": [
+      "En una conexión en paralelo, ¿qué magnitud eléctrica es la misma para todas las ramas?",
+      "Aplica la Ley de Ohm, \\(I = V/R\\), a cada resistencia individual. Si el voltaje es el mismo para ambas, ¿cómo se relaciona la corriente con la resistencia?",
+      "Si el voltaje (\\(V\\)) es el mismo para ambas resistencias, y \\(R_1\\) es mayor que \\(R_2\\), ¿qué resistencia ofrece una mayor oposición al paso de la corriente, resultando en una corriente menor?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "2 del PDF",
+    "internalId": "q-1758417826998-0.5794300554477738",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758419499442-07sqcsrimhxa-Screenshot_20250920_222646.png",
+      "filename": "Screenshot_20250920_222646.png"
+    },
+    "id": "q-ai-cat-1758417826998-1-0"
+  },
+  {
+    "text": "El siguiente esquema representa un circuito con dos resistencias \\(R_1 = 4 \\, \\Omega\\) y \\(R_2 = 8 \\, \\Omega\\), y una batería de 24 V. ¿Cuál de las siguientes opciones corresponde a la diferencia de potencial entre los extremos de \\(R_2\\)?",
+    "options": [
+      {
+        "text": "6 V"
+      },
+      {
+        "text": "8 V"
+      },
+      {
+        "text": "12 V"
+      },
+      {
+        "text": "16 V"
+      },
+      {
+        "text": "24 V"
+      }
+    ],
+    "correct": 3,
+    "explanation": "En un circuito en serie, la resistencia equivalente es la suma de las resistencias: \\(R_{eq} = R_1 + R_2 = 4 \\, \\Omega + 8 \\, \\Omega = 12 \\, \\Omega\\). La corriente total que circula por el circuito es \\(I = V_{total} / R_{eq} = 24 \\, \\text{V} / 12 \\, \\Omega = 2 \\, \\text{A}\\). Dado que la corriente es la misma en todo el circuito en serie, la diferencia de potencial en \\(R_2\\) es \\(V_2 = I \\cdot R_2 = 2 \\, \\text{A} \\cdot 8 \\, \\Omega = 16 \\, \\text{V}\\).",
+    "hints": [
+      "¿Cómo se calcula la resistencia equivalente en un circuito en serie, y qué característica tiene la corriente en todos los elementos en serie?",
+      "Primero, calcula la resistencia equivalente total del circuito en serie. Luego, utiliza la Ley de Ohm con el voltaje de la batería para encontrar la corriente total que circula.",
+      "La resistencia equivalente es \\(R_{eq} = 4\\,\\Omega + 8\\,\\Omega = 12\\,\\Omega\\). La corriente total es \\(I = 24\\,\\text{V} / 12\\,\\Omega\\). Ahora, usa la Ley de Ohm para calcular el voltaje en \\(R_2\\)."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "3 del PDF",
+    "internalId": "q-1758417826998-0.44749119373805724",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758419499442-l5kqr1nuntc-Screenshot_20250920_222658.png",
+      "filename": "Screenshot_20250920_222658.png"
+    },
+    "id": "q-ai-cat-1758417826998-1-1"
+  },
+  {
+    "text": "Cuando dos resistencias eléctricas idénticas se conectan en paralelo a una batería, se obtiene una resistencia equivalente de 15 Ω. ¿Cuál es el valor de la resistencia equivalente si se conectan en serie?",
+    "options": [
+      {
+        "text": "15 Ω"
+      },
+      {
+        "text": "30 Ω"
+      },
+      {
+        "text": "60 Ω"
+      },
+      {
+        "text": "\\(1/15\\) Ω"
+      },
+      {
+        "text": "\\(1/30\\) Ω"
+      }
+    ],
+    "correct": 2,
+    "explanation": "Para dos resistencias idénticas (\\(R\\)) en paralelo, la resistencia equivalente es \\(R_{eq, paralelo} = R/2\\). Dado que \\(R_{eq, paralelo} = 15 \\, \\Omega\\), entonces \\(R = 2 \\cdot 15 \\, \\Omega = 30 \\, \\Omega\\). Si estas dos resistencias de \\(30 \\, \\Omega\\) se conectan en serie, la resistencia equivalente es \\(R_{eq, serie} = R + R = 30 \\, \\Omega + 30 \\, \\Omega = 60 \\, \\Omega\\).",
+    "hints": [
+      "¿Cuáles son las fórmulas para la resistencia equivalente de dos resistencias idénticas conectadas en paralelo y en serie?",
+      "Usa la información de la conexión en paralelo para determinar el valor de cada resistencia individual. Luego, con ese valor, calcula la resistencia equivalente si se conectan en serie.",
+      "Para la conexión en paralelo: \\(15\\,\\Omega = R/2\\). Despeja el valor de una resistencia individual (\\(R\\)). Una vez que tienes \\(R\\), calcula la resistencia equivalente para la conexión en serie: \\(R_{eq, serie} = R + R\\)."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "8 del PDF",
+    "internalId": "q-1758417826998-0.5251143119798323",
+    "id": "q-ai-cat-1758417826998-1-2"
+  },
+  {
+    "text": "Se conecta un artefacto eléctrico a una fuente de poder variable. Para diferentes valores de diferencia potencial (V), se mide la intensidad de la corriente (i). Con los datos se dibuja un gráfico V en función de i, obteniéndose una curva que se dobla hacia arriba. Con esta información, se puede afirmar correctamente que la resistencia eléctrica del artefacto:",
+    "options": [
+      {
+        "text": "Crece al aumentar V."
+      },
+      {
+        "text": "Crece al disminuir i."
+      },
+      {
+        "text": "Es constante."
+      },
+      {
+        "text": "Disminuye al aumentar i."
+      },
+      {
+        "text": "Disminuye al aumentar V."
+      }
+    ],
+    "correct": 0,
+    "explanation": "En un gráfico de voltaje (\\(V\\)) en función de corriente (\\(i\\)), la resistencia (\\(R\\)) en cualquier punto se representa por el cociente \\(R = V/i\\), que es la pendiente de la línea que va del origen a ese punto. Si la curva 'se dobla hacia arriba' (es cóncava hacia el eje V o convexa desde el eje i), significa que para aumentos de corriente (\\(i\\)), el voltaje (\\(V\\)) aumenta de forma más pronunciada, lo que indica que la relación \\(V/i\\) (la resistencia) está aumentando a medida que \\(V\\) (y por lo tanto \\(i\\)) aumentan.",
+    "hints": [
+      "¿Cómo se representa la resistencia eléctrica en un gráfico de voltaje (\\(V\\)) en el eje y versus corriente (\\(i\\)) en el eje x?",
+      "La resistencia \\(R\\) en un punto del gráfico se puede visualizar como la pendiente de la línea que conecta el origen \\((0,0)\\) con ese punto \\((i, V)\\). Si la curva se dobla 'hacia arriba' o 'se vuelve más empinada' a medida que la corriente aumenta, ¿qué implica esto sobre la pendiente?",
+      "A medida que avanzas en el gráfico, si la curva se inclina más verticalmente (el voltaje crece más rápido que la corriente), el cociente \\(V/i\\) ¿aumenta o disminuye?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "4 del PDF",
+    "internalId": "q-1758417826998-0.8175003288133147",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758419499443-lz7eqm94x6-Screenshot_20250920_222915.png",
+      "filename": "Screenshot_20250920_222915.png"
+    },
+    "id": "q-ai-cat-1758417826998-1-3"
+  },
+  {
+    "text": "En los últimos años su uso se ha hecho obligatorio en las instalaciones eléctricas, su principal utilidad radica en proteger la integridad de los usuarios de dichas instalaciones al poder detectar las fugas de corriente. ¿A qué elemento de una instalación corresponde la descripción anterior?",
+    "options": [
+      {
+        "text": "Toma de corriente."
+      },
+      {
+        "text": "Disyuntor."
+      },
+      {
+        "text": "Conexión a tierra."
+      },
+      {
+        "text": "Interruptor diferencial."
+      },
+      {
+        "text": "Fuente controlada de corriente."
+      }
+    ],
+    "correct": 3,
+    "explanation": "El interruptor diferencial es un dispositivo de seguridad diseñado para proteger a las personas contra las descargas eléctricas. Funciona detectando pequeñas diferencias entre la corriente que entra al circuito (fase) y la corriente que sale de él (neutro). Si esta diferencia supera un umbral establecido (indicando una 'fuga de corriente' o derivación a tierra, posiblemente a través de una persona), el interruptor corta la alimentación eléctrica de forma rápida, evitando un daño mayor.",
+    "hints": [
+      "¿Qué tipo de dispositivo de seguridad eléctrica está diseñado específicamente para detectar 'fugas de corriente' y proteger a las personas de descargas?",
+      "Considera la función específica de cada opción. Un disyuntor termomagnético protege contra sobrecargas, la conexión a tierra es una vía de escape, pero ¿cuál componente monitorea activamente la igualdad entre la corriente de entrada y salida?",
+      "Este dispositivo compara la corriente que entra con la que sale del circuito. Si detecta una desigualdad (una 'fuga'), interrumpe instantáneamente el suministro. ¿Cómo se le llama comúnmente?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "14 del PDF",
+    "internalId": "q-1758417826998-0.42381596181695735",
+    "id": "q-ai-cat-1758417826998-1-4"
+  },
+  {
+    "text": "Para determinar la corriente \\(i_2\\) en el circuito representado en la figura (dos resistencias en paralelo), bastaría con conocer:",
+    "options": [
+      {
+        "text": "Bastaría con conocer \\(i_1\\)."
+      },
+      {
+        "text": "Bastaría con conocer \\(R_1\\) y \\(V\\)."
+      },
+      {
+        "text": "Bastaría con conocer \\(R_2\\) y \\(V\\)."
+      },
+      {
+        "text": "Bastaría con conocer \\(R_1\\) y \\(R_2\\)."
+      },
+      {
+        "text": "Ninguna de las alternativas tiene datos suficientes."
+      }
+    ],
+    "correct": 0,
+    "explanation": "En un circuito en paralelo, el voltaje (\\(V\\)) a través de ambas resistencias es el mismo. Aplicando la Ley de Ohm, tenemos \\(V = i_1 \\cdot R_1\\) y \\(V = i_2 \\cdot R_2\\). Igualando estas expresiones, obtenemos la relación \\(i_1 \\cdot R_1 = i_2 \\cdot R_2\\). Si asumimos que los valores de las resistencias \\(R_1\\) y \\(R_2\\) son propiedades inherentes del circuito y, por lo tanto, conocidos, entonces conociendo \\(i_1\\), podemos despejar \\(i_2 = i_1 \\cdot (R_1/R_2)\\).",
+    "hints": [
+      "En un circuito en paralelo, ¿qué magnitud eléctrica es la misma en ambas ramas, y cómo se relaciona con la corriente y la resistencia de cada rama?",
+      "Usa la Ley de Ohm para cada rama en paralelo: \\(V = i_1 \\cdot R_1\\) y \\(V = i_2 \\cdot R_2\\). Dado que \\(V\\) es el mismo para ambas, ¿cómo puedes establecer una relación entre \\(i_1\\), \\(i_2\\), \\(R_1\\) y \\(R_2\\)?",
+      "La relación fundamental para resistencias en paralelo es \\(i_1 R_1 = i_2 R_2\\). Si conoces \\(i_1\\), y se asume que \\(R_1\\) y \\(R_2\\) son propiedades dadas del circuito, ¿puedes despejar \\(i_2\\) directamente?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "1 del PDF",
+    "internalId": "q-1758417826998-0.6545838744608522",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758419499443-cv00b72lu8-Screenshot_20250920_223012.png",
+      "filename": "Screenshot_20250920_223012.png"
+    },
+    "id": "q-ai-cat-1758417826998-2-0"
+  },
+  {
+    "text": "La cuenta de la empresa de distribución de energía eléctrica, para cierto hogar, indica, durante el mes de agosto, un consumo de 257 kWh. Esto significa que en esa casa, se consumió una energía de:",
+    "options": [
+      {
+        "text": "\\(257/24\\) Joule en un mes."
+      },
+      {
+        "text": "\\(257 \\cdot 24\\) Watt en el mes."
+      },
+      {
+        "text": "\\(257000\\) Watt cada hora durante el mes."
+      },
+      {
+        "text": "\\(257000 / 3600\\) Joule en el mes."
+      },
+      {
+        "text": "\\(257000 \\cdot 3600\\) Joule en el mes."
+      }
+    ],
+    "correct": 4,
+    "explanation": "Para convertir kilowatt-hora (\\(\\text{kWh}\\)) a Joules (\\(\\text{J}\\)), debemos recordar que \\(1 \\text{ kWh} = 1000 \\text{ Wh}\\). Además, \\(1 \\text{ W} = 1 \\text{ J/s}\\), y \\(1 \\text{ h} = 3600 \\text{ s}\\). Por lo tanto, \\(1 \\text{ kWh} = 1000 \\text{ W} \\cdot 1 \\text{ h} = 1000 \\text{ W} \\cdot 3600 \\text{ s} = 3.6 \\times 10^6 \\text{ J}\\). Entonces, \\(257 \\text{ kWh} = 257 \\cdot 1000 \\cdot 3600 \\text{ J}\\).",
+    "hints": [
+      "¿Cuáles son las unidades base de potencia y tiempo en el Sistema Internacional que se combinan para formar la unidad de energía Joule?",
+      "Recuerda las equivalencias: \\(1 \\text{ kW} = 1000 \\text{ W}\\) y \\(1 \\text{ h} = 3600 \\text{ s}\\). La energía es el producto de la potencia por el tiempo (\\(E = P \\cdot t\\)).",
+      "Para convertir \\(257 \\text{ kWh}\\) a Joules, primero convierte los kilowatts a Watts, luego las horas a segundos. Finalmente, multiplica todos los valores: \\(257 \\text{ kWh} = (257 \\cdot 1000 \\text{ W}) \\cdot (3600 \\text{ s})\\)."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "6 del PDF",
+    "internalId": "q-1758417826998-0.19795711227742419",
+    "id": "q-ai-cat-1758417826998-2-1"
+  },
+  {
+    "text": "Dos ampolletas, una de 40 W y otra de 60 W, ambas conectadas a la red domiciliaria. Entonces, se afirma correctamente que por la ampolleta de:",
+    "options": [
+      {
+        "text": "40 W circula una corriente eléctrica de mayor intensidad y tiene mayor resistencia."
+      },
+      {
+        "text": "40 W circula una corriente eléctrica de mayor intensidad y tiene menor resistencia."
+      },
+      {
+        "text": "60 W circula una corriente eléctrica de mayor intensidad y tiene mayor resistencia."
+      },
+      {
+        "text": "60 W circula una corriente eléctrica de menor intensidad y tiene mayor resistencia."
+      },
+      {
+        "text": "60 W circula una corriente eléctrica de mayor intensidad y tiene menor resistencia."
+      }
+    ],
+    "correct": 4,
+    "explanation": "Ambas ampolletas están conectadas a la red domiciliaria, lo que significa que están sometidas a la misma diferencia de potencial (\\(V\\)). Usando la fórmula de potencia \\(P = V \\cdot I\\), para un \\(V\\) constante, una mayor potencia (\\(P\\)) implica una mayor corriente (\\(I\\)). Por lo tanto, la ampolleta de 60 W tiene mayor corriente. Usando la fórmula \\(P = V^2 / R\\), para un \\(V\\) constante, una mayor potencia (\\(P\\)) implica una menor resistencia (\\(R\\)). Por lo tanto, la ampolleta de 60 W tiene menor resistencia.",
+    "hints": [
+      "¿Qué magnitud eléctrica es constante para ambos aparatos al conectarse a la misma red domiciliaria, y cómo se relaciona la potencia con la corriente y la resistencia?",
+      "Utiliza las fórmulas de potencia \\(P = V \\cdot I\\) y \\(P = V^2 / R\\). Analiza cómo la intensidad de corriente (\\(I\\)) y la resistencia (\\(R\\)) deben cambiar si el voltaje (\\(V\\)) es constante y la potencia (\\(P\\)) aumenta.",
+      "Si \\(P = V \\cdot I\\), y \\(V\\) es constante, para que \\(P\\) sea mayor, la corriente (\\(I\\)) debe ser mayor. Si \\(P = V^2 / R\\), y \\(V\\) es constante, para que \\(P\\) sea mayor, la resistencia (\\(R\\)) debe ser menor."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "10 del PDF",
+    "internalId": "q-1758417826998-0.9521276040372828",
+    "id": "q-ai-cat-1758417826998-2-2"
+  },
+  {
+    "text": "Al comparar una estufa eléctrica de 2500 W con una ampolleta de 50 W, ambas funcionando durante 2 horas conectadas a la red domiciliaria, es correcto afirmar que:",
+    "options": [
+      {
+        "text": "La estufa disipa menos energía."
+      },
+      {
+        "text": "La estufa tiene menor resistencia eléctrica."
+      },
+      {
+        "text": "Por la estufa circula menor cantidad de corriente eléctrica."
+      },
+      {
+        "text": "La estufa está sometida a una menor diferencia de potencial."
+      },
+      {
+        "text": "La estufa consume menor cantidad de energía."
+      }
+    ],
+    "correct": 1,
+    "explanation": "Ambos artefactos están conectados a la red domiciliaria, lo que implica que la diferencia de potencial (\\(V\\)) es la misma para ambos. La estufa tiene una potencia (\\(P = 2500 \\text{ W}\\)) mucho mayor que la ampolleta (\\(P = 50 \\text{ W}\\)).\\nPara la resistencia: De \\(P = V^2 / R\\), se despeja \\(R = V^2 / P\\). Como \\(V\\) es constante, un mayor \\(P\\) implica una menor \\(R\\). Por lo tanto, la estufa tiene menor resistencia.\\nPara la corriente: De \\(P = V \\cdot I\\), se despeja \\(I = P / V\\). Como \\(V\\) es constante, un mayor \\(P\\) implica una mayor \\(I\\). La estufa tiene mayor corriente.\\nPara la energía: De \\(E = P \\cdot t\\), como la estufa tiene una potencia mucho mayor y el tiempo (\\(t = 2 \\text{ h}\\)) es el mismo, la estufa disipa y consume mucha más energía que la ampolleta.",
+    "hints": [
+      "¿Qué propiedades eléctricas son constantes cuando los aparatos están conectados a la misma red domiciliaria, y cómo la potencia se relaciona con la energía, corriente y resistencia?",
+      "Utiliza las fórmulas \\(P = V^2 / R\\), \\(P = V \\cdot I\\), y \\(E = P \\cdot t\\). Analiza cada opción comparando la estufa (mayor potencia) con la ampolleta (menor potencia), manteniendo el voltaje (\\(V\\)) y el tiempo (\\(t\\)) constantes.",
+      "Si el voltaje (\\(V\\)) es constante y \\(P_{\\text{estufa}} > P_{\\text{ampolleta}}\\) : ¿cómo se compara la resistencia (\\(R = V^2/P\\)), la corriente (\\(I = P/V\\)), y la energía consumida (\\(E = P \\cdot t\\)) de la estufa respecto a la ampolleta?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "11 del PDF",
+    "internalId": "q-1758417826998-0.1326015730285598",
+    "id": "q-ai-cat-1758417826998-2-3"
+  },
+  {
+    "text": "Se tienen 2 artefactos eléctricos conectados a la red domiciliaria, cuyas potencias son distintas, pero la eficiencia energética es igual para ambos. ¿Cuál de las siguientes alternativas es siempre correcta?",
+    "options": [
+      {
+        "text": "Dado que la eficiencia de ambos aparatos es la misma, la corriente consumida por ambos artefactos debe ser también la misma."
+      },
+      {
+        "text": "Dado que la eficiencia de ambos aparatos es la misma, el voltaje que se suministra a ambos artefactos debe ser el mismo."
+      },
+      {
+        "text": "Dado que la eficiencia de ambos aparatos es la misma, la proporción entre la energía utilizada en cumplir su tarea y la energía total consumida, en igual periodo de tiempo, para ambos aparatos debe ser la misma."
+      },
+      {
+        "text": "Dado que la eficiencia de ambos aparatos es la misma, las pérdidas de energía en ambos aparatos en igual periodo de tiempo deben ser la misma."
+      },
+      {
+        "text": "Dado que la eficiencia de ambos aparatos es la misma, la potencia consumida por ambos en el mismo intervalo de tiempo debe ser igual."
+      }
+    ],
+    "correct": 2,
+    "explanation": "La eficiencia energética (\\(\\eta\\)) se define como la relación o proporción entre la energía útil producida (\\(E_{útil}\\)) y la energía total consumida (\\(E_{consumida}\\)) en un mismo período de tiempo. Matemáticamente, \\(\\eta = \\frac{E_{útil}}{E_{consumida}}\\) (o sus potencias respectivas). Si la eficiencia es igual para ambos aparatos, significa que la proporción de energía que se convierte en trabajo útil respecto a la energía total consumida es la misma, independientemente de sus potencias absolutas. Las otras opciones son incorrectas porque las potencias son distintas (dado del problema), lo que implicaría diferentes corrientes y, por lo tanto, diferentes pérdidas de energía en términos absolutos, aunque la proporción de pérdida sea la misma.",
+    "hints": [
+      "¿Cuál es la definición fundamental de eficiencia energética en términos de energía útil y energía consumida?",
+      "La eficiencia es un cociente. Si este cociente es el mismo para dos sistemas, ¿qué implica esto sobre la relación entre la energía útil y la energía consumida, incluso si las cantidades absolutas de energía son diferentes?",
+      "La eficiencia se expresa como \\(\\eta = \\frac{\\text{Energía útil}}{\\text{Energía consumida}}\\) . Si \\(\\eta_1 = \\eta_2\\), esto significa que la **proporción** de conversión de energía es idéntica en ambos aparatos, no necesariamente las cantidades absolutas."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "16 del PDF",
+    "internalId": "q-1758417826998-0.9345783099959254",
+    "id": "q-ai-cat-1758417826998-2-4"
+  },
+  {
+    "text": "Tres resistencias se conectan a una fuente de tensión continua \\(V_0\\), como se muestra en la figura (una resistencia R en serie con una combinación en paralelo de otra R y una R/2). Al medir el voltaje V con un voltímetro, se obtiene el valor:",
+    "options": [
+      {
+        "text": "\\(3V_0/4\\)"
+      },
+      {
+        "text": "\\(V_0/4\\)"
+      },
+      {
+        "text": "\\(V_0/3\\)"
+      },
+      {
+        "text": "\\(V_0/2\\)"
+      },
+      {
+        "text": "\\(V_0\\)"
+      }
+    ],
+    "correct": 0,
+    "explanation": "Primero, calculamos la resistencia equivalente de la combinación en paralelo de \\(R\\) y \\(R/2\\): \\(\\frac{1}{R_p} = \\frac{1}{R} + \\frac{1}{R/2} = \\frac{1}{R} + \\frac{2}{R} = \\frac{3}{R}\\), por lo tanto, \\(R_p = R/3\\). Luego, esta resistencia \\(R_p\\) está en serie con la primera resistencia \\(R\\). La resistencia total del circuito es \\(R_{total} = R + R_p = R + R/3 = 4R/3\\). La corriente total del circuito es \\(I = V_0 / R_{total} = V_0 / (4R/3) = 3V_0 / (4R)\\). El voltaje medido por el voltímetro (asumiendo que mide la caída de voltaje en la primera resistencia \\(R\\)) es \\(V = I \\cdot R = (3V_0 / (4R)) \\cdot R = 3V_0/4\\).",
+    "hints": [
+      "¿Cómo se simplifican las resistencias conectadas en paralelo y luego las resultantes conectadas en serie?",
+      "Primero, calcula la resistencia equivalente de la combinación en paralelo de \\(R\\) y \\(R/2\\). Luego, suma esta resistencia equivalente a la resistencia \\(R\\) que está en serie para obtener la resistencia total del circuito. Finalmente, usa la Ley de Ohm para encontrar la corriente total y luego el voltaje en la primera resistencia \\(R\\).",
+      "La resistencia equivalente en paralelo es \\(\\frac{1}{R_p} = \\frac{1}{R} + \\frac{1}{R/2}\\). Una vez que tengas \\(R_p\\), la resistencia total es \\(R_{total} = R + R_p\\). La corriente total es \\(I = V_0 / R_{total}\\). El voltaje en la primera resistencia es \\(V = I \\cdot R\\)."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "9 del PDF",
+    "internalId": "q-1758417826998-0.3171658027243758",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758419499443-xji7dstfx0p-Screenshot_20250920_223102.png",
+      "filename": "Screenshot_20250920_223102.png"
+    },
+    "id": "q-ai-cat-1758417826998-3-0"
+  },
+  {
+    "text": "El circuito representado en la figura consta de una batería de 7 V y cuatro resistencias. Si la diferencia de potencial entre los puntos Q y P es 4 V, ¿cuál es la diferencia de potencial entre los puntos T y S?",
+    "options": [
+      {
+        "text": "1 V"
+      },
+      {
+        "text": "2 V"
+      },
+      {
+        "text": "3 V"
+      },
+      {
+        "text": "4 V"
+      },
+      {
+        "text": "11 V"
+      }
+    ],
+    "correct": 2,
+    "explanation": "Asignamos el potencial del punto P (y S, ya que están conectados al terminal negativo de la batería) como \\(V_P = 0 \\text{ V}\\). La batería es de 7 V, por lo tanto, el potencial en el punto T (conectado al terminal positivo) es \\(V_T = 7 \\text{ V}\\). El problema establece que la diferencia de potencial entre Q y P es 4 V, es decir, \\(V_Q - V_P = 4 \\text{ V}\\). Como \\(V_P = 0 \\text{ V}\\), entonces \\(V_Q = 4 \\text{ V}\\). La pregunta, interpretada como la diferencia de potencial entre T y Q (\\(V_{TQ}\\)), es \\(V_{TQ} = V_T - V_Q = 7 \\text{ V} - 4 \\text{ V} = 3 \\text{ V}\\).",
+    "hints": [
+      "En circuitos con batería, ¿cómo se pueden asignar los potenciales a los terminales de la fuente y cómo se relacionan las diferencias de potencial entre distintos puntos?",
+      "Asigna un potencial de referencia (por ejemplo, \\(0 \\text{ V}\\)) a uno de los puntos conectados directamente a un terminal de la batería. Luego, usa la información del voltaje de la batería y la diferencia de potencial dada (\\(V_{QP}\\)) para determinar los potenciales de otros nodos.",
+      "Si \\(V_P = 0 \\text{ V}\\) (y por tanto \\(V_S = 0 \\text{ V}\\)), y la batería es de 7 V, entonces \\(V_T = 7 \\text{ V}\\). Dado que \\(V_{QP} = V_Q - V_P = 4 \\text{ V}\\), ¿cuál es el potencial en Q? Luego, calcula la diferencia de potencial entre T y Q, es decir, \\(V_T - V_Q\\)."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "15 del PDF",
+    "internalId": "q-1758417826998-0.5965911938345367",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758419499443-7wqi1ticgt-Screenshot_20250920_223113.png",
+      "filename": "Screenshot_20250920_223113.png"
+    },
+    "id": "q-ai-cat-1758417826998-3-1"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1758417826998-0",
+    "title": "Nivel Básico",
+    "description": "<p>En este nivel fundamental, se establecen las bases de la electricidad. Es crucial comprender los conceptos esenciales para abordar problemas más complejos en el futuro.</p><ul><li><strong>Corriente Eléctrica (\\(I\\)):</strong> Se define como el flujo de carga eléctrica por unidad de tiempo. Su unidad en el Sistema Internacional es el Ampere (\\(\\text{A}\\)), donde \\(1\\,\\text{A} = 1\\,\\text{C/s}\\). La fórmula fundamental es \\(I = \\frac{\\Delta Q}{\\Delta t}\\), donde \\(\\Delta Q\\) es la carga que pasa y \\(\\Delta t\\) es el tiempo.</li><li><strong>Ley de Ohm:</strong> Esta ley establece la relación entre el voltaje (\\(V\\)), la corriente (\\(I\\)) y la resistencia (\\(R\\)) en un conductor óhmico. Se expresa como \\(V = I \\cdot R\\). Aquí, \\(V\\) se mide en Volts (\\(\\text{V}\\)), \\(I\\) en Amperes (\\(\\text{A}\\)) y \\(R\\) en Ohms (\\(\\Omega\\)). Es fundamental entender que la resistencia es la oposición al flujo de corriente.</li><li><strong>Seguridad Eléctrica:</strong> Comprende los principios para protegerse de los peligros asociados con la electricidad, como las descargas atmosféricas (rayos). Conceptos como la <strong>Jaula de Faraday</strong> son importantes para entender cómo ciertos entornos pueden ofrecer protección, desviando la corriente eléctrica por su exterior.</li></ul>",
+    "summaryKey": "ai-cat-1758417826998-0",
+    "problem_ids": [
+      "q-ai-cat-1758417826998-0-0",
+      "q-ai-cat-1758417826998-0-1",
+      "q-ai-cat-1758417826998-0-2",
+      "q-ai-cat-1758417826998-0-3"
+    ]
+  },
+  {
+    "id": "ai-cat-1758417826998-1",
+    "title": "Nivel Intermedio",
+    "description": "<p>En este nivel, los problemas profundizan en la aplicación de la Ley de Ohm a configuraciones de circuitos más elaboradas y en la interpretación de gráficos eléctricos. Se requiere un entendimiento más allá de las definiciones básicas.</p><ul><li><strong>Circuitos en Serie:</strong> En una conexión en serie, los componentes están conectados uno tras otro. La <strong>corriente (\\(I\\)) es la misma</strong> a través de todos los componentes. La <strong>resistencia total o equivalente (\\(R_{eq}\\))</strong> es la suma simple de las resistencias individuales: \\(R_{eq} = R_1 + R_2 + \\dots\\). El voltaje de la fuente se reparte entre los componentes.</li><li><strong>Circuitos en Paralelo:</strong> En una conexión en paralelo, los componentes están conectados a los mismos dos puntos. La <strong>diferencia de potencial (voltaje, \\(V\\)) es la misma</strong> a través de todos los componentes. La <strong>corriente total se divide</strong> entre las ramas. La resistencia total se calcula como el inverso de la suma de los inversos de las resistencias individuales: \\(\\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots\\). Para dos resistencias, una forma simplificada es \\(R_{eq} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}\\).</li><li><strong>Gráficos \\(V\\) vs \\(I\\):</strong> Un gráfico de voltaje (\\(V\\)) en función de la corriente (\\(I\\)) es una herramienta visual para entender la resistencia. Para un dispositivo óhmico, la relación es lineal, y la pendiente de la línea representa la resistencia (\\(R = V/I\\)). Si el gráfico es una curva, la resistencia no es constante y su valor en cada punto se puede determinar como la pendiente de la línea desde el origen hasta ese punto.</li></ul>",
+    "summaryKey": "ai-cat-1758417826998-1",
+    "problem_ids": [
+      "q-ai-cat-1758417826998-1-0",
+      "q-ai-cat-1758417826998-1-1",
+      "q-ai-cat-1758417826998-1-2",
+      "q-ai-cat-1758417826998-1-3",
+      "q-ai-cat-1758417826998-1-4"
+    ]
+  },
+  {
+    "id": "ai-cat-1758417826998-2",
+    "title": "Nivel Avanzado",
+    "description": "<p>Este nivel introduce conceptos de potencia y energía eléctrica, fundamentales para entender el consumo y la eficiencia de los aparatos. Los problemas requieren la aplicación de múltiples fórmulas y conversiones de unidades.</p><ul><li><strong>Potencia Eléctrica (\\(P\\)):</strong> Representa la rapidez con la que se consume o disipa energía eléctrica. Se mide en Watts (\\(\\text{W}\\)). Las fórmulas clave son:<ul><li>\\(P = V \\cdot I\\) (Potencia = Voltaje \\(\\times\\) Corriente)</li><li>\\(P = I^2 \\cdot R\\) (Potencia = Corriente\\(_2\\) \\(\\times\\) Resistencia)</li><li>\\(P = V^2 / R\\) (Potencia = Voltaje\\(_2\\) \\(/ \\) Resistencia)</li></ul></li><li><strong>Energía Eléctrica (\\(E\\)):</strong> Es la potencia consumida o entregada durante un período de tiempo. Se mide en Joules (\\(\\text{J}\\)) en el SI, pero comúnmente se usa el kilowatt-hora (\\(\\text{kWh}\\)) para el consumo doméstico. La relación es \\(E = P \\cdot t\\). Para convertir \\(\\text{kWh}\\) a \\(\\text{J}\\): \\(1\\,\\text{kWh} = 1000\\,\\text{W} \\cdot 3600\\,\\text{s} = 3.6 \\times 10^6\\,\\text{J}\\).</li><li><strong>Eficiencia Energética (\\(\\eta\\)):</strong> Es una medida de cuán efectivamente un dispositivo convierte la energía de entrada en energía útil. Se define como la razón entre la energía útil producida y la energía total consumida (o sus potencias respectivas) en el mismo periodo: \\(\\eta = \\frac{E_{útil}}{E_{consumida}} = \\frac{P_{útil}}{P_{consumida}}\\) . Se expresa como un porcentaje o un valor entre 0 y 1.</li></ul>",
+    "summaryKey": "ai-cat-1758417826998-2",
+    "problem_ids": [
+      "q-ai-cat-1758417826998-2-0",
+      "q-ai-cat-1758417826998-2-1",
+      "q-ai-cat-1758417826998-2-2",
+      "q-ai-cat-1758417826998-2-3",
+      "q-ai-cat-1758417826998-2-4"
+    ]
+  },
+  {
+    "id": "ai-cat-1758417826998-3",
+    "title": "Nivel Experto",
+    "description": "<p>Este nivel desafía con problemas de análisis de circuitos más complejos, incluyendo configuraciones mixtas de resistencias. Requiere una aplicación sistemática de las leyes de circuitos y la capacidad de descomponer el circuito en partes más simples.</p><ul><li><strong>Circuitos Mixtos:</strong> Son circuitos que combinan resistencias conectadas tanto en serie como en paralelo. Para resolverlos, se deben simplificar progresivamente, calculando resistencias equivalentes de las secciones en paralelo y luego en serie, hasta reducir el circuito a una única resistencia equivalente.</li><li><strong>Leyes de Kirchhoff:</strong> Aunque no se mencionan explícitamente en el problema, los principios subyacentes son cruciales:<ul><li><strong>Ley de Corrientes de Kirchhoff (LCK):</strong> La suma de las corrientes que entran a un nodo (unión) es igual a la suma de las corrientes que salen de él (\\(\\sum I_{entrada} = \\sum I_{salida}\\)).</li><li><strong>Ley de Voltajes de Kirchhoff (LVK):</strong> La suma algebraica de las diferencias de potencial (voltajes) alrededor de cualquier lazo o malla cerrada en un circuito es igual a cero (\\(\\sum V = 0\\)).</li></ul></li><li><strong>Divisor de Voltaje:</strong> En un circuito en serie, el voltaje total de la fuente se divide entre las resistencias en proporción directa a sus valores. El voltaje a través de una resistencia específica \\(R_x\\) en una serie es \\(V_x = V_{total} \\cdot \\frac{R_x}{R_{total\\_serie}}\\) .</li></ul>",
+    "summaryKey": "ai-cat-1758417826998-3",
+    "problem_ids": [
+      "q-ai-cat-1758417826998-3-0",
+      "q-ai-cat-1758417826998-3-1"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const hintsEl = document.getElementById('hints-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            hintsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = renderDiagram(problem.diagram);
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+
+            if (problem.hints && problem.hints.length > 0) {
+                problem.hints.forEach((hint, i) => {
+                    const button = document.createElement('button');
+                    button.className = 'hint-button';
+                    button.textContent = `💡 Revelar Pista ${i + 1}`;
+                    button.dataset.hintIndex = i;
+                    if (i > 0) {
+                        button.disabled = true;
+                    }
+                    button.onclick = (e) => {
+                        const clickedButton = e.currentTarget;
+                        const hintContent = document.createElement('div');
+                        hintContent.className = 'hint-content';
+                        hintContent.innerHTML = hint;
+                        clickedButton.replaceWith(hintContent);
+                        
+                        const nextHintButton = hintsEl.querySelector('.hint-button');
+                        if (nextHintButton) {
+                            nextHintButton.disabled = false;
+                        }
+                        renderMath();
+                    };
+                    hintsEl.appendChild(button);
+                });
+            }
+
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${renderDiagram(option.diagram)}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
